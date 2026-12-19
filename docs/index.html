@@ -221,6 +221,125 @@ details.help p{margin:6px 0 0;max-width:68ch}
 .steck .d i{font-family:var(--f-display);font-weight:500}
 @media (max-width:520px){.apick{grid-template-columns:1fr}.top{align-items:flex-start}.extsw{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.extsw button{padding:5px 4px}}
 
+/* ================= Design-System v2 (siehe DESIGN-SYSTEM.md) =================
+   Tokens: Abstände, Radien, Schatten, Tippflächen, UI-Akzent (blaugrün) getrennt von der Fachfarbe Muskel-Rot,
+   damit "falsch" (rot) und "Marke" nicht mehr dieselbe Farbe sind. Die 3D-Farben bleiben unverändert. */
+:root{
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-pill:999px;
+  --tap:44px; --nav-h:64px;
+  --shadow-1:0 1px 2px rgba(20,30,45,.07),0 1px 1px rgba(20,30,45,.04);
+  --shadow-2:0 6px 22px rgba(20,30,45,.14);
+  --accent:#0d5c75; --accent-soft:#dcedf3; --on-accent:#fff;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.25rem; --fs-xl:1.75rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#6cc3dd;--accent-soft:#163541;--on-accent:#06202a;--shadow-1:none;--shadow-2:0 6px 22px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--accent:#6cc3dd;--accent-soft:#163541;--on-accent:#06202a;--shadow-1:none;--shadow-2:0 6px 22px rgba(0,0,0,.5)}
+
+body{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.src a{color:var(--accent)} .combo{color:var(--accent)}
+h1 em{color:var(--accent)}
+.wrap{padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom,0px))}
+
+/* Kopf */
+.top{align-items:center}
+h1{font-size:1.3rem}
+h1 em{display:block;font-size:.8em;font-weight:500}
+.extsw{padding:3px}
+.extsw button{min-height:38px;font-size:var(--fs-sm)}
+.extsw button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.offl{margin-top:2px}
+
+/* Status: eine Zeile */
+.stats{flex-wrap:nowrap;gap:var(--sp-4);padding:0;overflow:hidden}
+.stat{flex:none}
+.stat span{font-size:.65rem}
+.stat b small{font-family:var(--f-body);font-weight:500;font-size:.72rem;color:var(--muted);margin-left:4px}
+.xpbar i{background:var(--accent)}
+@media (max-width:640px){.stat b small,#hsub,.stat.hm{display:none}.stats{justify-content:space-between}}
+
+/* Navigation: unten wie in einer App, auf dem Desktop oben als Segmente */
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tap)}
+.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button .tl{font-size:.7rem;line-height:1.1}
+@media (max-width:899px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);border-bottom:0;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 -4px 18px rgba(20,30,45,.08)}
+  .tabs button,.tabs button.sec{margin:0!important;border:0;border-radius:var(--r-md);padding:6px 2px;font-size:inherit;font-weight:500}
+  .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+}
+@media (min-width:900px){
+  .tabs{border-bottom:1px solid var(--line);gap:var(--sp-1)}
+  .tabs button{flex-direction:row;gap:8px;padding:8px 14px}
+  .tabs button svg{width:18px;height:18px}
+  .tabs button .tl{font-size:.95rem}
+  .tabs button[aria-selected="true"]{border-bottom-color:var(--accent);color:var(--accent)}
+}
+
+/* Tippflächen und Bedienelemente */
+.chip{min-height:40px;padding:6px 14px}
+.chip[aria-pressed="true"],.seg .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn{min-height:var(--tap);background:var(--accent);color:var(--on-accent);border-radius:var(--r-md);padding:10px 20px;box-shadow:var(--shadow-1)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:none}
+.tbtn{min-height:40px;border-radius:var(--r-sm)}
+.tbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tgroup .tbtn{flex:0 1 auto}
+.opt{min-height:52px;align-items:center;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow-1);transition:border-color .12s,transform .08s}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt kbd{display:none}
+@media (hover:hover) and (pointer:fine){.opt kbd{display:inline-block}}
+.card{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.mname{font-size:var(--fs-xl)}
+.tag{border-radius:var(--r-pill)}
+.t-dec,.t-find,.t-spot,.t-ego{background:var(--accent);color:var(--on-accent)}
+.controls{border-radius:var(--r-lg)}
+
+/* Auswahl im Quiz: eingeklappt, damit Modell und Frage sofort sichtbar sind */
+#controls{padding:0}
+#controls details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-2) var(--sp-4);font-weight:500;font-size:var(--fs-sm)}
+#controls details>summary::-webkit-details-marker{display:none}
+#controls details>summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;margin-right:4px;flex:none}
+#controls details[open]>summary::after{transform:rotate(-135deg)}
+#controls .ctlsum{color:var(--muted);font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#controls .ctlbody{display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-4) var(--sp-4)}
+
+/* Modell */
+.viewer{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.vstage{height:min(46vh,420px)}
+.vstage.tall{height:min(58vh,520px)}
+.vbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:var(--sp-2)}
+.vbar::-webkit-scrollbar{display:none}
+.vbtn{flex:none;min-height:36px;border-radius:var(--r-pill);padding:4px 14px;white-space:nowrap}
+.vhint{display:none;white-space:nowrap}
+.viewer.ego .egohint{display:inline}
+.alab{min-height:28px;box-shadow:var(--shadow-1)}
+
+/* Atlas: Auswahl und Ergebnis zuerst, Werkzeuge danach */
+.toolbar{border-block:0;padding:0}
+.tgroup{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}
+.tgroup::-webkit-scrollbar{display:none}
+.tgroup .tbtn{flex:none}
+.legend{gap:6px 12px}
+#aSet{min-height:var(--tap);border-radius:var(--r-md)}
+
+/* Rückmeldung im Quiz: "Weiter" bleibt über der Navigation erreichbar */
+.feedback .btn{position:sticky;bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px));width:100%;z-index:5;box-shadow:var(--shadow-2)}
+@media (min-width:900px){.feedback .btn{position:static;width:auto;box-shadow:var(--shadow-1)}}
+
+/* Desktop: Modell links (bleibt stehen), Aufgaben rechts */
+@media (min-width:900px){
+  .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,.8fr);column-gap:var(--sp-5);row-gap:var(--sp-4);align-items:start;padding-bottom:40px}
+  .wrap>.top,.wrap>.stats,.wrap>.tabs{grid-column:1/-1}
+  .wrap>#viewerBox{grid-column:1;grid-row:4 / span 3;position:sticky;top:var(--sp-4)}
+  .wrap>#controls,.wrap>main{grid-column:2}
+  .wrap:has(#viewerBox[hidden])>main{grid-column:1/-1;max-width:860px;width:100%;justify-self:center}
+  .vstage,.vstage.tall{height:clamp(420px,calc(100vh - 150px),760px)}
+  h1 em{display:inline}
+  h1{font-size:1.6rem}
+}
+@media (max-width:899px){.wrap{max-width:640px}}
+
 </style>
 
 <div class="wrap">
@@ -236,21 +355,21 @@ details.help p{margin:6px 0 0;max-width:68ch}
     <div class="stat"><span>Level</span><b id="lvl">1</b><div class="xpbar"><i id="xpbar" style="width:0%"></i></div></div>
     <div class="stat"><span>XP</span><b id="xp">0</b></div>
     <div class="stat"><span>Combo · Rekord</span><b id="streak">0 · 0</b></div>
-    <div class="stat"><span>Sicher gekonnt</span><b id="mastered">0 %</b></div>
+    <div class="stat hm"><span>Sicher gekonnt</span><b id="mastered">0 %</b></div>
   </section>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-atlas" aria-selected="true">Lernen</button>
-    <button role="tab" id="tab-play" aria-selected="false">Quiz</button>
-    <button role="tab" id="tab-prog" class="sec" aria-selected="false">Fortschritt</button>
-    <button role="tab" id="tab-src" class="sec" aria-selected="false">Quellen</button>
+    <button role="tab" id="tab-atlas" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span class="tl">Lernen</span></button>
+    <button role="tab" id="tab-play" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="tl">Quiz</span></button>
+    <button role="tab" id="tab-prog" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tl">Fortschritt</span></button>
+    <button role="tab" id="tab-src" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 17h11"/></svg><span class="tl">Quellen</span></button>
   </nav>
 
-  <section class="controls" id="controls">
+  <section class="controls" id="controls"><details id="ctlDet"><summary><span>Auswahl</span><span class="ctlsum" id="ctlSum"></span></summary><div class="ctlbody">
     <div><p class="label">Regionen</p><div class="chips" id="regions"></div></div>
     <div id="typesBox"><p class="label">Abfrage</p><div class="chips" id="types"></div></div>
     <div id="perspBox"><p class="label">Perspektive</p><div class="seg" id="persp"><button class="chip" data-p="std">3D frei drehen</button><button class="chip" data-p="ego">Ich-Perspektive</button></div></div>
-  </section>
+  </div></details></section>
 
   <section class="viewer" id="viewerBox" aria-label="3D-Modell">
     <div class="vstage" id="vstage"><svg class="vlines" id="vlines" aria-hidden="true"></svg><div class="vlabels" id="vlabels"></div><p class="vmsg" id="vmsg">Modell wird geladen …</p><span class="vpick" id="vpick" hidden></span><span class="voff" id="vOff" hidden></span></div>
@@ -2521,7 +2640,7 @@ const V = (() => {
 // ---------- Rendern ----------
 function renderStats(){
   const lvl=Math.min(LEVELS.length-1,Math.floor(S.xp/XPL));
-  $("#lvl").textContent=`${lvl+1} · ${LEVELS[lvl]}`;
+  $("#lvl").innerHTML=`${lvl+1}<small>${LEVELS[lvl]}</small>`;
   $("#xpbar").style.width=(lvl===LEVELS.length-1?100:(S.xp%XPL)/XPL*100)+"%";
   $("#xp").textContent=S.xp;
   $("#streak").textContent=`${combo} · ${S.best}`;
@@ -2535,6 +2654,8 @@ function renderControls(){
   $("#perspBox").hidden = tab!=="play"&&tab!=="ego";
   document.querySelectorAll("#persp .chip").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.p==="ego")===(tab==="ego")));
   $("#controls").hidden = tab==="src"||tab==="prog"||tab==="atlas";
+  { const nr=S.regions.length, nt=tab==="play"?TGROUPS.filter(g=>g[2].some(t=>S.types.includes(t))).length:0;
+    $("#ctlSum").textContent=`${nr} von ${Object.keys(REGIONS).length} Regionen`+(tab==="play"?` · ${nt} Abfragearten`:tab==="ego"?" · Ich-Sicht":""); }
 }
 // Erklärung der Fachbegriffe in der Funktionsbeschreibung (Begriffe nach der Übersicht aus dem Unterricht, ergänzt um weitere Bewegungsbegriffe)
 const GLOSS={Abduktion:"Bewegung vom Körper weg",Adduktion:"Bewegung zum Körper hin",Extension:"Streckung",Flexion:"Beugung",
@@ -2670,6 +2791,7 @@ function finish(ok,extra){
     ${q.t==="dec"?`<p class="label">Der Name zerlegt</p>${decodeHtml(q.m)}<p class="mde">${esc(q.m.de)}</p>`:""}
     ${q.kind?q.fb:steckbrief(q.m)}
     <button class="btn" id="next">Weiter</button></div>`;
+  $("#fb").scrollIntoView({block:"nearest",behavior:"smooth"});
   $("#next").onclick=()=>{ round.n++; round.answered=false; if(round.n<10) round.q=nextQ(); renderPlay(); };
   $("#next").focus();
 }
@@ -3072,6 +3194,7 @@ function renderAtlas(reframe=true){
       <div class="chips atlasSets">${sameKind.map(chip).join("")}${qk?`<button class="chip all" data-q="${qk[0]}">${esc(qk[2])}</button>`:""}</div></div>`:""}
     ${nvName?`<div class="row"><button class="tbtn" id="aNerve" aria-pressed="${!!S.atlasNerve}">${S.atlasNerve?"Nerv ausblenden":"Nerv einblenden"}</button><span class="sub">${!LB?"Nervendaten werden geladen …":nvLb.length?(/^(Der|Gezeigt ist)/.test(NERVE_LB_NOTE[nvName]||"")?`<i class="lbdot"></i>Gelb: ${esc(NERVE_LB_NOTE[nvName])}`:`<i class="lbdot"></i>Gelb: Verlauf des ${esc(nvName)} im Modell (scheint durch die Muskeln hindurch).${NERVE_LB_NOTE[nvName]?" "+esc(NERVE_LB_NOTE[nvName]):""}`):"Dieser Nerv ist im 3D-Modell nicht als eigene Struktur enthalten."}</span></div>`:""}
     ${set.key.startsWith("n:")||set.key.startsWith("f:")?`<p class="note">Set: <b>${esc(set.label)}</b>. Gezählt ist die Hauptinnervation bzw. jede im Steckbrief genannte Funktion, über den ganzen Körper${set.parts&&set.parts.length>1?` (hier aus: ${set.parts.map(p=>PART_NAME[p]).join(", ")})`:""}; Muskeln ohne 3D-Modell fehlen.${set.parts&&set.parts.some(p=>p!==EXT)?" Muskeln aus anderen Körperregionen werden beim ersten Aufruf nachgeladen.":""}</p>`:""}
+    ${info}
     <div class="toolbar">
       <span class="progress">${items.filter(i=>aRev.has(i.id)).length}/${items.length} aufgedeckt${reps.length?` · ${reps.length} ↻`:""}</span>
       <div class="tgroup">
@@ -3082,7 +3205,7 @@ function renderAtlas(reframe=true){
     </div>
     <div class="legend"><span><i style="background:var(--nx3d)"></i>Blau: als Nächstes dran${next?` (Nr. ${items.findIndex(i=>i.id===next)+1})`:""}</span>${set.kind==="l"||set.kind==="o"?`<span><i style="background:var(--lbact)"></i>Magenta: zuletzt aufgedeckt</span>`:`<span><i style="background:var(--hl3d)"></i>Rot: zuletzt aufgedeckt</span>`}<span><i style="background:var(--rep3d)"></i>↻ Orange: zum Wiederholen</span></div>
     <details class="help"><summary>So funktioniert's</summary><p>Tippe auf eine Struktur im Modell oder auf ihr Nummernfeld, um den Namen aufzudecken. Tippst du noch einmal darauf, wird er wieder zugedeckt, mit ↻ markiert und auf deine Wiederholungsliste gesetzt. Es geht trotzdem mit der nächsten Nummer weiter; die markierten kommen am Ende noch einmal dran. Sag den Namen vorher laut. Mit „Ventral“ und „Dorsal“ wechselst du die Seite, die Linien wandern mit.${(()=>{ const miss=set.kind==="m"&&!set.ids?M.filter(m=>m.r===set.key&&NOMESH.includes(m.id)):[]; return miss.length?` Nicht im Modell enthalten: ${miss.map(m=>m.n).join(", ")}.`:""; })()}</p></details>
-    ${info}</div>`;
+    </div>`;
   const resetA=()=>{ aRev=new Set(); aSeen=new Set(); aAct=null; aLast=-1; aOrder=null; };
   const pick=k=>{ if(!k) return;
     if(multiOn){ const a=sets.find(x=>x.key===k); if(!a) return;

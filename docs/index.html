@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Muskel-Quartett</title>
 <meta name="description" content="Anatomie-Lernspiel: Muskeln, Knochen, Gefäße, Nerven, Organe und Durchtrittsstellen im 3D-Atlas, mit Quiz. Läuft offline.">
-<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,6 +22,8 @@
 </style>
 </head>
 <body>
+<div class="splash" id="splash" hidden><span>Tippen zum Start</span><small>3D-Modelle: BodyParts3D © DBCLS (CC BY 4.0) · Z-Anatomy (CC BY-SA 4.0)</small></div>
+<script>(function(){try{if(sessionStorage.getItem("mq-splash"))return;sessionStorage.setItem("mq-splash","1");}catch(e){}var s=document.getElementById("splash");s.hidden=false;var t=setTimeout(go,1900);function go(){clearTimeout(t);s.classList.add("out");setTimeout(function(){s.hidden=true},600)}s.addEventListener("click",go);})();</script>
 <style>
 /* Layout: eine Spalte wie ein Präparierkurs-Pult. Oben Status, darunter die Prüfkarte, Farbcodes wie im Atlas (Knochen elfenbein, Nerv gelb, Muskel rot) */
 :root{
@@ -221,130 +223,185 @@ details.help p{margin:6px 0 0;max-width:68ch}
 .steck .d i{font-family:var(--f-display);font-weight:500}
 @media (max-width:520px){.apick{grid-template-columns:1fr}.top{align-items:flex-start}.extsw{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.extsw button{padding:5px 4px}}
 
-/* ================= Design-System v2 (siehe DESIGN-SYSTEM.md) =================
-   Tokens: Abstände, Radien, Schatten, Tippflächen, UI-Akzent (blaugrün) getrennt von der Fachfarbe Muskel-Rot,
-   damit "falsch" (rot) und "Marke" nicht mehr dieselbe Farbe sind. Die 3D-Farben bleiben unverändert. */
-:root{
+/* ================= Design-System v3 "OP-Licht" (siehe DESIGN-SYSTEM.md) =================
+   Sport trifft Medizin: dunkle Bühne mit Spotlight, Anzeigetafel-Zahlen in Barlow Condensed (Sport),
+   Fachnamen in Spectral (Medizin), EKG-Puls als Leitmotiv. Dunkel ist Standard, "Tageslicht" folgt dem System.
+   Reservierte Bedeutungsfarben bleiben unberührt: Rot Muskel/Arterie/falsch, Blau nächstes Label/Vene,
+   Orange Wiederholen, Gelb Nerv, Magenta zuletzt aufgedeckt, Grün richtig. Akzent ist Signal-Cyan, XP ist Limette. */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --bg:#070b14; --surface:#0e1525; --surface-2:#151f35; --ink:#eaf0fb; --muted:#8e9db8; --line:#222f4b;
+  --accent:#22d3ee; --accent-soft:rgba(34,211,238,.14); --on-accent:#02222a; --xp:#c8ff3d; --glow:rgba(34,211,238,.45);
+  --ok:#4ade80; --ok-soft:#10301d; --bad:#ff6b7d; --bad-soft:#3b1620;
+  --muscle:#ff6b7d; --muscle-soft:#3b1620; --nerve:#f1c84b; --nerve-soft:#37300f; --bone:#d5c6a3; --bone-soft:#2c281e;
+  --stage:#0a1020; --spot:radial-gradient(62% 52% at 50% 36%,rgba(52,120,210,.34),rgba(52,120,210,0) 72%),radial-gradient(90% 40% at 50% 104%,rgba(34,211,238,.16),rgba(34,211,238,0) 70%),linear-gradient(#0c1426,#080d19);
+  --shadow-1:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px rgba(0,0,0,.35); --shadow-2:0 10px 34px rgba(0,0,0,.6);
+  --nav-bg:rgba(10,16,30,.82); color-scheme:dark;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
-  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-pill:999px;
-  --tap:44px; --nav-h:64px;
-  --shadow-1:0 1px 2px rgba(20,30,45,.07),0 1px 1px rgba(20,30,45,.04);
-  --shadow-2:0 6px 22px rgba(20,30,45,.14);
-  --accent:#0d5c75; --accent-soft:#dcedf3; --on-accent:#fff;
-  --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.25rem; --fs-xl:1.75rem;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px; --tap:44px; --nav-h:64px;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --f-serif:"Spectral",Georgia,"Times New Roman",serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#6cc3dd;--accent-soft:#163541;--on-accent:#06202a;--shadow-1:none;--shadow-2:0 6px 22px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--accent:#6cc3dd;--accent-soft:#163541;--on-accent:#06202a;--shadow-1:none;--shadow-2:0 6px 22px rgba(0,0,0,.5)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#eef2f8; --surface:#ffffff; --surface-2:#f3f6fb; --ink:#0d1626; --muted:#5a6882; --line:#d5deeb;
+  --accent:#00758c; --accent-soft:rgba(0,117,140,.10); --on-accent:#fff; --xp:#4d7d00; --glow:rgba(0,117,140,.25);
+  --ok:#1f7a4d; --ok-soft:#dcf1e5; --bad:#b3263c; --bad-soft:#f8dde1;
+  --muscle:#b3263c; --muscle-soft:#f6e3e6; --nerve:#a87a00; --nerve-soft:#fbf0cc; --bone:#7a6a4f; --bone-soft:#efe8da;
+  --stage:#dfe6f0; --spot:radial-gradient(62% 52% at 50% 36%,#ffffff,rgba(255,255,255,0) 72%),linear-gradient(#e6ecf5,#d3dce9);
+  --shadow-1:0 1px 2px rgba(20,30,45,.07),0 6px 18px rgba(20,30,45,.07); --shadow-2:0 10px 30px rgba(20,30,45,.18);
+  --nav-bg:rgba(255,255,255,.88); color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#eef2f8; --surface:#ffffff; --surface-2:#f3f6fb; --ink:#0d1626; --muted:#5a6882; --line:#d5deeb;
+  --accent:#00758c; --accent-soft:rgba(0,117,140,.10); --on-accent:#fff; --xp:#4d7d00; --glow:rgba(0,117,140,.25);
+  --ok:#1f7a4d; --ok-soft:#dcf1e5; --bad:#b3263c; --bad-soft:#f8dde1;
+  --muscle:#b3263c; --muscle-soft:#f6e3e6; --nerve:#a87a00; --nerve-soft:#fbf0cc; --bone:#7a6a4f; --bone-soft:#efe8da;
+  --stage:#dfe6f0; --spot:radial-gradient(62% 52% at 50% 36%,#ffffff,rgba(255,255,255,0) 72%),linear-gradient(#e6ecf5,#d3dce9);
+  --shadow-1:0 1px 2px rgba(20,30,45,.07),0 6px 18px rgba(20,30,45,.07); --shadow-2:0 10px 30px rgba(20,30,45,.18);
+  --nav-bg:rgba(255,255,255,.88); color-scheme:light}
 
-body{-webkit-tap-highlight-color:transparent}
+body{-webkit-tap-highlight-color:transparent;background:var(--bg);background-image:radial-gradient(70% 40% at 50% -8%,var(--accent-soft),transparent 70%);background-repeat:no-repeat}
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.src a{color:var(--accent)} .combo{color:var(--accent)}
-h1 em{color:var(--accent)}
+.src a,.combo{color:var(--accent)}
 .wrap{padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom,0px))}
+.mde,.dtok,.gl{font-family:var(--f-serif)}
 
-/* Kopf */
+/* Kopf: Wortmarke + EKG */
 .top{align-items:center}
-h1{font-size:1.3rem}
-h1 em{display:block;font-size:.8em;font-weight:500}
-.extsw{padding:3px}
-.extsw button{min-height:38px;font-size:var(--fs-sm)}
-.extsw button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.offl{margin-top:2px}
+h1{font-family:var(--f-display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.015em;font-size:2.05rem;line-height:.95}
+h1 em{display:block;font-family:var(--f-display);font-style:italic;font-weight:700;font-size:.62em;letter-spacing:.14em;color:var(--accent)}
+.ecg{display:block;width:min(260px,70vw);height:22px;margin-top:4px;overflow:visible}
+.ecg path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.ecg .base{stroke:var(--line)}
+.ecg .beat{stroke:var(--accent);stroke-dasharray:70 330;stroke-dashoffset:70;filter:drop-shadow(0 0 4px var(--glow));animation:ecg 2.8s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-330}}
+.offl{margin-top:4px}
+.extsw{padding:3px;background:var(--surface);box-shadow:var(--shadow-1)}
+.extsw button{min-height:38px;font-family:var(--f-display);font-style:italic;font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
+.extsw button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:0 0 14px var(--glow)}
+.extsw button{white-space:nowrap;padding-inline:10px}
 
-/* Status: eine Zeile */
-.stats{flex-wrap:nowrap;gap:var(--sp-4);padding:0;overflow:hidden}
-.stat{flex:none}
-.stat span{font-size:.65rem}
-.stat b small{font-family:var(--f-body);font-weight:500;font-size:.72rem;color:var(--muted);margin-left:4px}
-.xpbar i{background:var(--accent)}
-@media (max-width:640px){.stat b small,#hsub,.stat.hm{display:none}.stats{justify-content:space-between}}
+/* Anzeigetafel */
+.stats{flex-wrap:nowrap;gap:0;padding:0;overflow:hidden;background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-1)}
+.stat{flex:1 1 0;flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px;min-width:0;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;flex:1.5 1 0}
+.stat span{font-size:.64rem;letter-spacing:.12em;white-space:nowrap}
+.stat b{font-family:var(--f-display);font-style:italic;font-weight:800;font-size:1.7rem;line-height:1;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.stat b small{font-family:var(--f-body);font-style:normal;font-weight:500;font-size:.7rem;letter-spacing:0;color:var(--muted)}
+.lvlb{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;font-size:1.25rem;color:var(--on-accent);background:var(--xp);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+#xp,#mastered{color:var(--xp)}
+.xpbar{height:5px;width:100%;margin:5px 0 0;background:var(--line);border-radius:3px}
+.xpbar i{background:linear-gradient(90deg,var(--accent),var(--xp));box-shadow:0 0 8px var(--glow)}
+.stat b{order:1}.stat .xpbar{order:2}.stat span{order:3}
+.stat.lv{flex:1.7 1 0}
+.stat.lv .xpbar{display:block}
+.stat.hot b{color:var(--accent);animation:hot 1.2s ease-in-out infinite}
+@keyframes hot{50%{text-shadow:0 0 14px var(--glow)}}
+@media (max-width:640px){#hsub,.stat.hm,.stat b small.nm{display:none}}
 
-/* Navigation: unten wie in einer App, auf dem Desktop oben als Segmente */
+/* Navigation */
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tap)}
 .tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tabs button .tl{font-size:.7rem;line-height:1.1}
+.tabs button .tl{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;line-height:1}
 @media (max-width:899px){
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);border-bottom:0;
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 -4px 18px rgba(20,30,45,.08)}
-  .tabs button,.tabs button.sec{margin:0!important;border:0;border-radius:var(--r-md);padding:6px 2px;font-size:inherit;font-weight:500}
-  .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:0;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .tabs button,.tabs button.sec{margin:0!important;border:0;border-radius:var(--r-md);padding:6px 2px;font-weight:500}
+  .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
 }
 @media (min-width:900px){
   .tabs{border-bottom:1px solid var(--line);gap:var(--sp-1)}
-  .tabs button{flex-direction:row;gap:8px;padding:8px 14px}
+  .tabs button{flex-direction:row;gap:8px;padding:8px 16px}
   .tabs button svg{width:18px;height:18px}
-  .tabs button .tl{font-size:.95rem}
+  .tabs button .tl{font-size:1.1rem}
   .tabs button[aria-selected="true"]{border-bottom-color:var(--accent);color:var(--accent)}
 }
 
-/* Tippflächen und Bedienelemente */
-.chip{min-height:40px;padding:6px 14px}
-.chip[aria-pressed="true"],.seg .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn{min-height:var(--tap);background:var(--accent);color:var(--on-accent);border-radius:var(--r-md);padding:10px 20px;box-shadow:var(--shadow-1)}
-.btn.ghost{background:none;color:var(--ink);box-shadow:none}
-.tbtn{min-height:40px;border-radius:var(--r-sm)}
-.tbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.tgroup .tbtn{flex:0 1 auto}
-.opt{min-height:52px;align-items:center;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow-1);transition:border-color .12s,transform .08s}
-.opt:active:not(:disabled){transform:scale(.99)}
+/* Bedienelemente */
+.chip{min-height:40px;padding:6px 14px;background:var(--surface);box-shadow:var(--shadow-1)}
+.chip[aria-pressed="true"],.seg .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 12px var(--glow)}
+.btn{min-height:var(--tap);background:var(--accent);color:var(--on-accent);border-radius:var(--r-md);padding:8px 22px;box-shadow:0 0 18px var(--glow);
+  font-family:var(--f-display);font-style:italic;font-weight:800;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase}
+.btn.ghost{background:none;color:var(--ink);box-shadow:none;font-weight:700}
+.tbtn{min-height:40px;border-radius:var(--r-sm);background:var(--surface-2)}
+.tbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 12px var(--glow)}
+.opt{min-height:54px;align-items:center;border-radius:var(--r-md);background:var(--surface-2);box-shadow:var(--shadow-1);transition:border-color .12s,transform .08s,background .12s;position:relative;overflow:hidden}
+.opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line);transition:background .12s}
+.opt:hover:not(:disabled)::before{background:var(--accent)}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt.right{animation:pop .45s ease-out;box-shadow:0 0 22px rgba(74,222,128,.35)} .opt.right::before{background:var(--ok)}
+.opt.wrong{animation:shake .35s ease-in-out} .opt.wrong::before{background:var(--bad)}
+@keyframes pop{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.verdict{font-family:var(--f-display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.6rem;line-height:1}
+.verdict.ok{animation:rise .4s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .opt kbd{display:none}
 @media (hover:hover) and (pointer:fine){.opt kbd{display:inline-block}}
-.card{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
-.mname{font-size:var(--fs-xl)}
-.tag{border-radius:var(--r-pill)}
+.card{border-radius:var(--r-lg);background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);box-shadow:var(--shadow-1)}
+.mname{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:2.1rem;line-height:1.02;letter-spacing:.005em}
+.tag{border-radius:var(--r-pill);font-family:var(--f-display);font-style:italic;font-weight:700;font-size:.85rem;letter-spacing:.1em}
 .t-dec,.t-find,.t-spot,.t-ego{background:var(--accent);color:var(--on-accent)}
-.controls{border-radius:var(--r-lg)}
-
-/* Auswahl im Quiz: eingeklappt, damit Modell und Frage sofort sichtbar sind */
+.big{font-family:var(--f-display);font-style:italic;font-weight:800;color:var(--xp);font-size:3.4rem}
+.controls{border-radius:var(--r-lg);background:var(--surface)}
+.label,th{letter-spacing:.12em}
 #controls{padding:0}
-#controls details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-2) var(--sp-4);font-weight:500;font-size:var(--fs-sm)}
+#controls details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-2) var(--sp-4);font-family:var(--f-display);font-style:italic;font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
 #controls details>summary::-webkit-details-marker{display:none}
-#controls details>summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;margin-right:4px;flex:none}
+#controls details>summary::after{content:"";width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;margin-right:4px;flex:none}
 #controls details[open]>summary::after{transform:rotate(-135deg)}
-#controls .ctlsum{color:var(--muted);font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#controls .ctlsum{color:var(--muted);font-family:var(--f-body);font-style:normal;font-weight:400;font-size:.85rem;letter-spacing:0;text-transform:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto}
 #controls .ctlbody{display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-4) var(--sp-4)}
 
-/* Modell */
-.viewer{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
-.vstage{height:min(46vh,420px)}
+/* Bühne mit Spotlight */
+.viewer{border-radius:var(--r-lg);box-shadow:var(--shadow-1);border-color:var(--line)}
+.vstage{height:min(46vh,420px);background:var(--spot),var(--stage)}
 .vstage.tall{height:min(58vh,520px)}
-.vbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:var(--sp-2)}
+.vbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:var(--sp-2);background:var(--surface)}
 .vbar::-webkit-scrollbar{display:none}
-.vbtn{flex:none;min-height:36px;border-radius:var(--r-pill);padding:4px 14px;white-space:nowrap}
+.vbtn{flex:none;min-height:36px;border-radius:var(--r-pill);padding:4px 14px;white-space:nowrap;background:var(--surface-2)}
 .vhint{display:none;white-space:nowrap}
 .viewer.ego .egohint{display:inline}
-.alab{min-height:28px;box-shadow:var(--shadow-1)}
+.alab{min-height:28px;box-shadow:var(--shadow-1);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vpick,.voff{background:color-mix(in srgb,var(--surface) 90%,transparent)}
 
-/* Atlas: Auswahl und Ergebnis zuerst, Werkzeuge danach */
+/* Atlas */
 .toolbar{border-block:0;padding:0}
 .tgroup{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}
 .tgroup::-webkit-scrollbar{display:none}
 .tgroup .tbtn{flex:none}
 .legend{gap:6px 12px}
-#aSet{min-height:var(--tap);border-radius:var(--r-md)}
-
-/* Rückmeldung im Quiz: "Weiter" bleibt über der Navigation erreichbar */
-.feedback .btn{position:sticky;bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px));width:100%;z-index:5;box-shadow:var(--shadow-2)}
-@media (min-width:900px){.feedback .btn{position:static;width:auto;box-shadow:var(--shadow-1)}}
+#aSet{min-height:var(--tap);border-radius:var(--r-md);background:var(--surface-2)}
+.note{background:var(--surface-2)}
+.feedback .btn{position:sticky;bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px));width:100%;z-index:5;box-shadow:0 0 22px var(--glow),var(--shadow-2)}
 
 /* Desktop: Modell links (bleibt stehen), Aufgaben rechts */
 @media (min-width:900px){
+  .feedback .btn{position:static;width:auto;box-shadow:0 0 18px var(--glow)}
   .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,.8fr);column-gap:var(--sp-5);row-gap:var(--sp-4);align-items:start;padding-bottom:40px}
   .wrap>.top,.wrap>.stats,.wrap>.tabs{grid-column:1/-1}
   .wrap>#viewerBox{grid-column:1;grid-row:4 / span 3;position:sticky;top:var(--sp-4)}
   .wrap>#controls,.wrap>main{grid-column:2}
   .wrap:has(#viewerBox[hidden])>main{grid-column:1/-1;max-width:860px;width:100%;justify-self:center}
   .vstage,.vstage.tall{height:clamp(420px,calc(100vh - 150px),760px)}
-  h1 em{display:inline}
-  h1{font-size:1.6rem}
+  h1{font-size:2.5rem} h1 em{display:inline;margin-left:.4em}
+  .stats{max-width:620px}
 }
 @media (max-width:899px){.wrap{max-width:640px}}
+
+/* Startbild (Cover) */
+.splash{position:fixed;inset:0;z-index:200;background:#070b14 url(cover-portrait.jpg) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .45s ease,visibility .45s;cursor:pointer}
+.splash.out{opacity:0;visibility:hidden}
+.splash span{font-family:var(--f-display);font-style:italic;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.95rem;color:#22d3ee;animation:blink 1.6s ease-in-out infinite}
+body .splash small{font-size:.62rem;color:#7d8dac;letter-spacing:.02em}
+@keyframes blink{50%{opacity:.35}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}
+  .ecg .beat{stroke-dasharray:none;stroke-dashoffset:0}}
 
 </style>
 
 <div class="wrap">
   <header class="top">
     <div class="brand"><h1 id="h1">Muskel-Quartett <em>obere Extremität</em></h1>
+    <svg class="ecg" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="base" id="ecgp" d="M0 14 H78 l7-4 7 4 H118 l6-2 6 2 H142 l5 7 6-20 8 26 6-13 H198 l8-5 8 5 H300"/><path class="beat" d="M0 14 H78 l7-4 7 4 H118 l6-2 6 2 H142 l5 7 6-20 8 26 6-13 H198 l8-5 8 5 H300" pathLength="400"/></svg>
     <p class="offl" id="offl" hidden role="status"><i></i><span>Offline-Modus wird vorbereitet …</span></p>
     <p class="sub" id="hsub">Ursprung, Ansatz, Innervation und Funktion, mit Wiederholung nach Lernkurve.</p>
     </div>
@@ -352,9 +409,9 @@ h1 em{display:block;font-size:.8em;font-weight:500}
   </header>
 
   <section class="stats" aria-label="Fortschritt">
-    <div class="stat"><span>Level</span><b id="lvl">1</b><div class="xpbar"><i id="xpbar" style="width:0%"></i></div></div>
+    <div class="stat lv"><span>Level</span><b id="lvl">1</b><div class="xpbar"><i id="xpbar" style="width:0%"></i></div></div>
     <div class="stat"><span>XP</span><b id="xp">0</b></div>
-    <div class="stat"><span>Combo · Rekord</span><b id="streak">0 · 0</b></div>
+    <div class="stat" id="stCombo"><span>Combo</span><b id="streak">0 · 0</b></div>
     <div class="stat hm"><span>Sicher gekonnt</span><b id="mastered">0 %</b></div>
   </section>
 
@@ -2132,7 +2189,7 @@ const V = (() => {
     if(started) return; started=true;
     if(!window.THREE||!THREE.OrbitControls){ failed=true; msg("Die 3D-Bibliothek konnte nicht geladen werden."); return; }
     const stage=$("#vstage");
-    try{ renderer=new THREE.WebGLRenderer({antialias:true}); }catch(e){ failed=true; msg("Dein Browser unterstützt kein WebGL, deshalb kann das Modell nicht angezeigt werden."); return; }
+    try{ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ failed=true; msg("Dein Browser unterstützt kein WebGL, deshalb kann das Modell nicht angezeigt werden."); return; }
     renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
     stage.prepend(renderer.domElement);
     scene=new THREE.Scene();
@@ -2294,7 +2351,7 @@ const V = (() => {
   }
   function colors(){
     if(!ready) return; tenCol=null;
-    scene.background=new THREE.Color(css("--stage"));
+    scene.background=null;
     bones.forEach(b=>b.material.color.set(css("--b3d")));
     paint();
   }
@@ -2640,10 +2697,10 @@ const V = (() => {
 // ---------- Rendern ----------
 function renderStats(){
   const lvl=Math.min(LEVELS.length-1,Math.floor(S.xp/XPL));
-  $("#lvl").innerHTML=`${lvl+1}<small>${LEVELS[lvl]}</small>`;
+  $("#lvl").innerHTML=`<i class="lvlb">${lvl+1}</i><small class="nm">${LEVELS[lvl]}</small>`;
   $("#xpbar").style.width=(lvl===LEVELS.length-1?100:(S.xp%XPL)/XPL*100)+"%";
   $("#xp").textContent=S.xp;
-  $("#streak").textContent=`${combo} · ${S.best}`;
+  $("#streak").innerHTML=`${combo}<small>Rekord ${S.best}</small>`; $("#stCombo").classList.toggle("hot",combo>=3);
   const all=M.length*(Object.keys(TYPES).length-5)-2*NOMESH.length+BQ.length*2+LM.length+PASS.length, m=Object.values(S.boxes).filter(b=>b>=3).length;
   $("#mastered").textContent=Math.round(m/all*100)+" %";
 }

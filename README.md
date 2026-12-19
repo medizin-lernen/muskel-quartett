@@ -1,5 +1,9 @@
 # Muskel-Quartett
 
+![Muskel-Quartett: Anatomie spielend lernen](assets/cover-landscape.png)
+
+_Cover: Render des 3D-Modells der App. 3D-Modelle: BodyParts3D © DBCLS (CC BY 4.0) und Z-Anatomy (CC BY-SA 4.0); das Cover steht entsprechend unter CC BY-SA 4.0._
+
 Anatomie-Lernspiel für die Vorklinik: Muskeln, Knochen, Gefäße, Nerven, Organe, Gehirn und Durchtrittsstellen im 3D-Atlas, dazu ein Quiz mit Wiederholung nach Lernkurve. Die Web-App läuft nach dem ersten Öffnen komplett offline (Service Worker) und lässt sich auf iPhone, iPad und am Mac installieren.
 
 ## Aufbau
@@ -14,4 +18,4 @@ Anatomie-Lernspiel für die Vorklinik: Muskeln, Knochen, Gefäße, Nerven, Organ
 3. Committen und pushen. Installierte Apps holen das Update beim nächsten Start mit Internet.
 
 ## Quellen und Lizenzen
-3D-Modelle: BodyParts3D (CC BY 4.0) und Z-Anatomy (CC BY-SA 4.0); Three.js (MIT); Schriften Spectral, IBM Plex Sans, IBM Plex Mono (SIL Open Font License). Inhaltliche Quellen stehen in der App im Tab „Quellen“.
+3D-Modelle: BodyParts3D (CC BY 4.0) und Z-Anatomy (CC BY-SA 4.0); Three.js (MIT); Schriften Barlow Condensed, Spectral, IBM Plex Sans, IBM Plex Mono (SIL Open Font License). Inhaltliche Quellen stehen in der App im Tab „Quellen“.

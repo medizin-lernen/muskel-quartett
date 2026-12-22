@@ -1,7 +1,7 @@
-# Muskel-Quartett: Design-System v3 "OP-Licht"
+# Muskel-Quartett: Design-System v4 "Präzision"
 
-## Leitidee v3
-Sport trifft Medizin. Eine dunkle OP-Licht-Bühne mit Spotlight hinter dem Modell, Anzeigetafel-Zahlen in Barlow Condensed (Sport), Fachnamen in Spectral (Medizin) und ein EKG-Puls als Leitmotiv. Dunkel ist der Standard, bei hellem System-Modus erscheint "Tageslicht". Das Layout aus v2 (Navigation unten, eingeklappte Auswahl, Desktop-Zweispalter) ist unverändert.
+## Leitidee v4 "Präzision"
+Ruhig, klar, hochwertig. Haarlinien statt Leuchteffekten, flache Flächen, ein Akzent (Cyan) nur für Aktives und Fortschritt. Zahlen in Barlow Condensed (tabellarisch), Fachnamen in Spectral (Serife), Bedienung in IBM Plex Sans. Die Wortmarke bleibt kursiv in Barlow Condensed und ist damit die einzige "sportliche" Geste, passend zu Cover und App-Symbol. Dunkel folgt dem System, ebenso Hell. Das Layout aus v2 ist unverändert.
 
 ## Prinzipien
 1. **Modell zuerst.** Das 3D-Modell und die aktuelle Aufgabe sind ohne Scrollen sichtbar. Einstellungen sind eingeklappt.
@@ -16,12 +16,12 @@ Sport trifft Medizin. Eine dunkle OP-Licht-Bühne mit Spotlight hinter dem Model
 | Radius | `--r-sm` 8, `--r-md` 12, `--r-lg` 18, `--r-pill` 999 |
 | Schatten | `--shadow-1` (Karten), `--shadow-2` (schwebend) |
 | Tippfläche | `--tap` 44 px, `--nav-h` 64 px |
-| Akzent | `--accent` Signal-Cyan #22d3ee (dunkel) / #00758c (hell), `--accent-soft`, `--on-accent`, `--glow`; XP/Score in Limette `--xp` |
-| Flächen | `--bg`, `--surface`, `--surface-2`, `--stage`, `--spot` (Spotlight-Verlauf der Bühne) |
+| Akzent | `--accent` Cyan #22d3ee (dunkel) / #0a7487 (hell), `--accent-soft`, `--on-accent`; nur für Aktives, Auswahl, Fortschritt |
+| Flächen | `--bg`, `--surface`, `--surface-2`, `--surface-3`, `--stage`, `--spot` (dezenter Spotlight-Verlauf der Bühne); Linien `--line`, `--line-strong` (Haarlinien) |
 | Fachfarben | `--muscle`, `--bone`, `--nerve` (je mit `-soft`), 3D: `--m3d`, `--b3d`, `--lb*` |
 | Rückmeldung | `--ok`, `--bad` (je mit `-soft`) |
-| Schrift | Barlow Condensed 700/800 kursiv (`--f-display`: Wortmarke, Zahlen, Tabs, Buttons, Muskelnamen), Spectral (`--f-serif`: deutsche Namen, Namens-Zerlegung), IBM Plex Sans (Text), IBM Plex Mono (Zahlen im Atlas) |
-| Bewegung | `ecg` (Puls im Kopf), `pop` (richtige Antwort), `shake` (falsche), `rise` (Urteil), `hot` (Combo ab 3). Alles aus bei `prefers-reduced-motion`. |
+| Schrift | Barlow Condensed 800 kursiv (`--f-brand`: nur Wortmarke), Barlow Condensed 600 (`--f-num`: Kennzahlen), Spectral (`--f-serif`: Muskelnamen, deutsche Namen), IBM Plex Sans (Bedienung, Beschriftungen), IBM Plex Mono (Zahlen im Atlas) |
+| Bewegung | `ecg` (Puls im Kopf, einmal beim Laden), `pop` (richtige Antwort), `shake` (falsche), `rise` (Urteil). Keine Dauer-Animationen. Alles aus bei `prefers-reduced-motion`. |
 
 ## Reservierte Bedeutungsfarben (nie als Akzent verwenden)
 Rot = Muskel, Arterie, falsch. Blau = nächstes Label, Vene. Orange = Wiederholen. Gelb = Nerv. Magenta = zuletzt aufgedeckt. Grün = richtig. Der Akzent Cyan liegt bewusst daneben, bleibt aber nahe am Blau der Vene; im Zweifel unterscheidet die Form (Pille/Knopf gegen Linie/Label).
@@ -32,10 +32,10 @@ Rot = Muskel, Arterie, falsch. Blau = nächstes Label, Vene. Orange = Wiederhole
 ## Komponenten
 | Komponente | Varianten / Zustände | Hinweise |
 |---|---|---|
-| Anzeigetafel | Level (Sechseck-Abzeichen + XP-Balken), XP, Combo (glüht ab 3), Gekonnt | Zahlen in Barlow, Rekord klein daneben |
+| Kennzahlen | Level (Sechseck-Abzeichen + XP-Balken), XP, Combo (Akzentfarbe ab 3), Gekonnt | Haarlinien-Leiste, Zahlen tabellarisch |
 | Navigation | unten (unter 900 px), oben (ab 900 px); aktiv mit Akzent | `role=tablist`, Icon plus Text |
-| Regionswahl | segmentiert, 4 Regionen | aktiv = Akzentfüllung |
-| Chip | aus / an | an = Akzentfüllung, 40 px hoch |
+| Regionswahl | segmentiert, 4 Regionen | aktiv = Akzent-Tönung mit Rand |
+| Chip | aus / an | an = Akzent-Tönung mit Akzent-Rand, 40 px hoch |
 | Button | primär, ghost, `tbtn` (Werkzeug) | primär 44 px |
 | Auswahl-Block | eingeklappt mit Zusammenfassung / offen | `details`, Zusammenfassung z. B. "6 von 6 Regionen · 8 Abfragearten" |
 | Antwortoption | Standard, richtig, falsch, gesperrt | 52 px, Tasten 1–4 nur mit Maus sichtbar |

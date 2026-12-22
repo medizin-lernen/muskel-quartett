@@ -40,6 +40,9 @@ for ext in EXTS:
 for f in ["arm-lb.json", "leg-lb.json", "trunk-lb.json", "head-lb.json", "trunk-org.json", "head-neuro.json"]:
     shutil.copy(os.path.join(SRC, f), os.path.join(APP, f)); data_files.append(f)
 
+# ---------- Wissen (Lernkarten ohne 3D-Modell) ----------
+shutil.copy(os.path.join(SRC, "wissen.js"), os.path.join(APP, "wissen.js"))
+
 # ---------- App-Symbole ----------
 for size, name in [(512, "icon-512.png"), (192, "icon-192.png"), (180, "apple-touch-icon.png")]:  # Quelle ist 512 px groß
     subprocess.run(["sips", "-z", str(size), str(size), ICON_SRC, "--out", os.path.join(APP, name)], check=True, capture_output=True)
@@ -160,7 +163,7 @@ json.dump({
 
 # ---------- Service Worker ----------
 shell = ["./", "index.html", "manifest.webmanifest", "fonts.css", "vendor/three.min.js", "vendor/OrbitControls.js",
-         "icon-192.png", "icon-512.png", "apple-touch-icon.png", "cover-portrait.jpg"] + ["fonts/" + f for f in sorted(os.listdir(os.path.join(APP, "fonts"))) if f.endswith(".woff2")]
+         "icon-192.png", "icon-512.png", "apple-touch-icon.png", "cover-portrait.jpg", "wissen.js"] + ["fonts/" + f for f in sorted(os.listdir(os.path.join(APP, "fonts"))) if f.endswith(".woff2")]
 def digest(files):
     h = hashlib.sha256()
     for f in files:

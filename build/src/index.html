@@ -277,7 +277,7 @@ h1 em{display:block;margin-top:5px;font-family:var(--f-body);font-style:normal;f
 .tabs button .tl{font-family:var(--f-body);font-weight:600;font-size:.68rem;letter-spacing:.02em;line-height:1}
 @media (max-width:899px){
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);border-bottom:0;
-    padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+    padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
   .tabs button,.tabs button.sec{margin:0!important;border:0;border-radius:0;padding:8px 2px 6px;position:relative}
   .tabs button[aria-selected="true"]{color:var(--accent)}
   .tabs button[aria-selected="true"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--accent);border-radius:0 0 2px 2px}
@@ -367,6 +367,42 @@ h1 em{display:block;margin-top:5px;font-family:var(--f-body);font-style:normal;f
 }
 @media (max-width:899px){.wrap{max-width:640px}}
 
+/* Wissen: Karteikarten und Tests */
+.ws{gap:var(--sp-4)}
+.ws .tag{align-self:flex-start}
+.wshead{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.wshead .progress{margin-left:auto;font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;padding:6px 2px;font:inherit;font-weight:600;font-size:.84rem;color:var(--accent);cursor:pointer;min-height:36px}
+.wsgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+@media (max-width:420px){.wsgrid{grid-template-columns:1fr}}
+.wstile{display:flex;flex-direction:column;gap:4px;text-align:left;padding:var(--sp-3) var(--sp-4);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);font:inherit;cursor:pointer;min-height:84px;transition:border-color .12s,background .12s}
+.wstile:hover{border-color:var(--accent);background:var(--surface-3)}
+.wstile b{font-weight:600;font-size:.98rem}
+.wstile span{font-size:.8rem;color:var(--muted);line-height:1.35}
+.wstile.hot{border-color:var(--bad)}
+.wsmeter{margin:0;font-size:.86rem;color:var(--muted)}
+.wsmeter b{font-family:var(--f-num);font-weight:600;font-size:1.15rem;color:var(--ink)}
+.wsq{font-family:var(--f-serif);font-weight:700;font-size:1.35rem;line-height:1.25;margin:0}
+.wsans{padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;font-size:1.02rem}
+.wsprop{background:var(--surface-2);border-color:var(--line-strong)}
+.wsm,.wsk{margin:0;font-size:.88rem;line-height:1.45}
+.wsm b,.wsk b{display:block;font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.wsrate .btn,.wsyn .btn{flex:1 1 0}
+.wsbar{height:4px;background:var(--line-strong);border-radius:2px;overflow:hidden}
+.wsbar i{display:block;height:100%;background:var(--accent)}
+.wsres{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.wsres span{color:var(--muted);font-size:.9rem}
+.wsgroups{display:flex;flex-direction:column;gap:6px}
+.wsgrow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:var(--sp-3);align-items:center;font-size:.84rem}
+.wsgrow i{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line-strong) var(--p))}
+.wsgrow b{font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums}
+.wslist{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:var(--sp-3);font-size:.9rem;line-height:1.4}
+.wsmine{color:var(--muted);font-size:.82rem}
+.wssearch{width:100%;min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink);font:inherit;box-sizing:border-box}
+.wsd{border-top:1px solid var(--line);padding-top:var(--sp-2)}
+.wsd summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2)}
+.wsfoot{margin:0}
+
 /* Startbild (Cover) */
 .splash{position:fixed;inset:0;z-index:200;background:#070b14 url(cover-portrait.jpg) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .45s ease,visibility .45s;cursor:pointer}
 .splash.out{opacity:0;visibility:hidden}
@@ -397,6 +433,7 @@ body .splash small{font-size:.62rem;color:#7d8dac;letter-spacing:.02em}
   <nav class="tabs" role="tablist">
     <button role="tab" id="tab-atlas" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span class="tl">Lernen</span></button>
     <button role="tab" id="tab-play" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="tl">Quiz</span></button>
+    <button role="tab" id="tab-wissen" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg><span class="tl">Wissen</span></button>
     <button role="tab" id="tab-prog" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tl">Fortschritt</span></button>
     <button role="tab" id="tab-src" class="sec" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 17h11"/></svg><span class="tl">Quellen</span></button>
   </nav>
@@ -427,6 +464,7 @@ body .splash small{font-size:.62rem;color:#7d8dac;letter-spacing:.02em}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="wissen.js"></script>
 <script>
 const EXT=(()=>{ const h={"#bein":"leg","#arm":"arm","#rumpf":"trunk","#kopf":"head"}[location.hash]; if(h) return h; try{ const v=localStorage.getItem("muskelquartett-ext"); return v==="leg"||v==="trunk"||v==="head"?v:"arm"; }catch(e){ return "arm"; } })();
 const LEG=EXT==="leg", TRUNK=EXT==="trunk", HEAD=EXT==="head";
@@ -2689,7 +2727,7 @@ function renderControls(){
   $("#typesBox").hidden = tab!=="play";
   $("#perspBox").hidden = tab!=="play"&&tab!=="ego";
   document.querySelectorAll("#persp .chip").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.p==="ego")===(tab==="ego")));
-  $("#controls").hidden = tab==="src"||tab==="prog"||tab==="atlas";
+  $("#controls").hidden = tab==="src"||tab==="prog"||tab==="atlas"||tab==="wissen";
   { const nr=S.regions.length, nt=tab==="play"?TGROUPS.filter(g=>g[2].some(t=>S.types.includes(t))).length:0;
     $("#ctlSum").textContent=`${nr} von ${Object.keys(REGIONS).length} Regionen`+(tab==="play"?` · ${nt} Abfragearten`:tab==="ego"?" · Ich-Sicht":""); }
 }
@@ -3307,7 +3345,14 @@ function renderSrc(){
   <p><a href="https://www.kenhub.com/de/library/anatomie/obere-extremitat-anatomie" target="_blank" rel="noopener">Kenhub DE, Obere Extremität</a>: ärztlich geprüft, nach deutschen Lehrbüchern (u. a. Prometheus, Sobotta).</p>
   <p><strong>Wo Lehrbücher sich unterscheiden:</strong> Rippenzahl beim M. serratus anterior (1.–8. oder 1.–9.), Innervation des M. teres major (N. subscapularis oder N. thoracodorsalis), Wirbelhöhen der Rückenmuskeln. Wo das relevant ist, steht es im Steckbrief. Im Quiz zählt keine der Varianten als falsche Antwortoption.</p>
   <p><strong>Wie Falschantworten gebaut werden:</strong> Eine falsche Option kommt nie vom selben Knochenpunkt wie die richtige Antwort. Bei Funktionen sind falsche Optionen entweder die Gegenbewegung am selben Gelenk oder eine Bewegung an einem Gelenk, über das der Muskel nicht zieht. So ist keine falsche Option teilweise richtig.</p>
-  <p><strong>Segmente</strong> (z. B. C5–C6) frage ich bewusst nicht ab, weil die Angaben je nach Quelle schwanken. Ausnahme sind Reflexe und Kennmuskeln im Klinik-Hinweis.</p>
+  <p><strong>Segmente:</strong> Im 3D-Quiz frage ich Segmente bewusst nicht ab, weil die Angaben je nach Quelle schwanken. Im Bereich „Wissen“ gibt es sie trotzdem, aber nur für Wurzeln der großen Nerven, Kennmuskeln, Reflexe und Dermatom-Kennzonen, wo sich die Lehrbücher weitgehend einig sind. Wo sie abweichen (z. B. Patellarsehnenreflex L2–L4 oder L3–L4, Achillessehnenreflex S1–S2 oder L5–S2), steht beides im Hinweis der Karte.</p>
+  <p><strong>Wissen (Plexus, Segmente, Gelenke, Bänder):</strong> Kernaussagen abgeglichen mit <a href="https://teachmeanatomy.info/upper-limb/nerves/brachial-plexus/" target="_blank" rel="noopener">TeachMeAnatomy (Plexus brachialis)</a>, <a href="https://www.kenhub.com/en/library/anatomy/brachial-plexus" target="_blank" rel="noopener">Kenhub (Plexus brachialis)</a>, <a href="https://flexikon.doccheck.com/de/Kennmuskel" target="_blank" rel="noopener">DocCheck Flexikon (Kennmuskel)</a>, <a href="https://flexikon.doccheck.com/de/Kennreflex" target="_blank" rel="noopener">DocCheck Flexikon (Kennreflex)</a>, StatPearls/NCBI (<a href="https://www.ncbi.nlm.nih.gov/books/NBK513260/" target="_blank" rel="noopener">Erb-Lähmung</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK531500/" target="_blank" rel="noopener">Klumpke-Lähmung</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK535408/" target="_blank" rel="noopener">N. gluteus superior</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK459212/" target="_blank" rel="noopener">Sprunggelenksdistorsion</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK536907/" target="_blank" rel="noopener">Kahnbeinfraktur</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK538494/" target="_blank" rel="noopener">Lig. anulare</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK526019/" target="_blank" rel="noopener">Hüftgelenk</a>) und der Übersichtsarbeit zur <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10251265/" target="_blank" rel="noopener">„Unhappy Triad“ des Knies</a>. Einiges ist Lehrbuch-Standardwissen, das ich in diesen Quellen nicht einzeln nachlesen konnte (z. B. Zuordnung der Muskelnerven, Knie-Tests, Wirbelhöhen); es ist deshalb besonders wichtig, es mit deinem Skript zu vergleichen.</p>
+  <p>Für dein Testat gilt im Zweifel die Angabe deiner Uni bzw. deines Lehrbuchs.</p>
+  <p><strong>3D-Modell:</strong> <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Verwendet wird der rechte Arm (Version 4.0, vereinfachte Meshes). Für die Darstellung habe ich die Koordinaten komprimiert und die Muskelteile zusammengefasst, zum Beispiel die drei Partes des M. deltoideus. Die Mm. lumbricales und interossei sind jeweils als Gruppe modelliert.</p>
+  <p><strong>Untere Extremität:</strong> Daten abgeglichen mit TeachMeAnatomy (<a href="https://teachmeanatomy.info/lower-limb/muscles/" target="_blank" rel="noopener">Lower Limb Muscles</a>) und Kenhub DE. Wo Lehrbücher abweichen, steht es im Steckbrief, etwa beim Ansatz des M. tibialis posterior oder bei der Innervation des M. pectineus. Bei Muskeln, deren Wirkung sich mit der Gelenkstellung umkehrt (M. piriformis, Adduktoren, Mm. gemelli), wird die Gegenbewegung nie als falsche Option angeboten. 3D-Modell: rechtes Bein aus BodyParts3D (CC BY 4.0). Der M. adductor minimus ist im M. adductor magnus enthalten, die Mm. gemelli sind zusammengefasst.</p>
+  <p><strong>Rumpf und Rücken:</strong> Daten abgeglichen mit TeachMeAnatomy (Rücken, Thoraxwand, Zwerchfell, Bauchwand, Subokzipitalmuskeln) und Kenhub DE; Einteilung der autochthonen Rückenmuskeln in lateralen und medialen Trakt nach Kenhub. Die sekundären Rückenmuskeln M. trapezius, M. latissimus dorsi, Mm. rhomboidei, M. levator scapulae und M. serratus anterior nutzen dieselben Steckbriefe wie beim Arm. Wo Quellen sich widersprechen (Innervation der Mm. levatores costarum und intertransversarii, Atemfunktion der Mm. intercostales interni und des M. serratus posterior inferior), steht es im Steckbrief und wird nicht als falsche Option abgefragt. 3D-Modell: beide Rumpfseiten aus BodyParts3D (CC BY 4.0) in voller Auflösung. Die Mm. subcostales sind in keinem der beiden Modelle enthalten.</p>
+  <p><strong>Organe und Gehirn (Atlas, Rumpf bzw. Kopf):</strong> Oberflächen aus Z-Anatomy (CC BY-SA 4.0), über die Knochen an BodyParts3D angepasst; Kontrolle gegen BodyParts3D: Gehirnstrukturen etwa 1 mm, Bauchorgane 3–7 mm Abweichung. Lage zum Peritoneum nach <a href="https://flexikon.doccheck.com/de/Retroperitoneal" target="_blank" rel="noopener">DocCheck Flexikon</a> und <a href="https://www.kenhub.com/de/library/anatomie/duodenum" target="_blank" rel="noopener">Kenhub (Duodenum)</a>; Rindenareale nach <a href="https://www.kenhub.com/en/library/anatomy/brodmann-areas" target="_blank" rel="noopener">Kenhub (Brodmann-Areale)</a>.</p>
+  <p><strong>Gefäße und Nerven (Atlas):</strong> Verläufe aus <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), pro Knochen an BodyParts3D angepasst und stichprobenartig mit den BodyParts3D-Gefäßen verglichen (Abweichung meist wenige Millimeter, am Oberschenkel bis etwa 1 cm). Lateinische Namen nach Terminologia Anatomica. Steckbriefe (Abgang, Verlauf, Äste, Versorgung, Klinik) nach Lehrbuchstandard, abgeglichen mit <a href="https://teachmeanatomy.info/" target="_blank" rel="noopener">TeachMeAnatomy</a>, <a href="https://www.kenhub.com/de" target="_blank" rel="noopener">Kenhub</a> und <a href="https://flexikon.doccheck.com/" target="_blank" rel="noopener">DocCheck Flexikon</a>.</p>
   <p>Für dein Testat gilt im Zweifel die Angabe deiner Uni bzw. deines Lehrbuchs.</p>
   <p><strong>3D-Modell:</strong> <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Verwendet wird der rechte Arm (Version 4.0, vereinfachte Meshes). Für die Darstellung habe ich die Koordinaten komprimiert und die Muskelteile zusammengefasst, zum Beispiel die drei Partes des M. deltoideus. Die Mm. lumbricales und interossei sind jeweils als Gruppe modelliert.</p>
   <p><strong>Untere Extremität:</strong> Daten abgeglichen mit TeachMeAnatomy (<a href="https://teachmeanatomy.info/lower-limb/muscles/" target="_blank" rel="noopener">Lower Limb Muscles</a>) und Kenhub DE. Wo Lehrbücher abweichen, steht es im Steckbrief, etwa beim Ansatz des M. tibialis posterior oder bei der Innervation des M. pectineus. Bei Muskeln, deren Wirkung sich mit der Gelenkstellung umkehrt (M. piriformis, Adduktoren, Mm. gemelli), wird die Gegenbewegung nie als falsche Option angeboten. 3D-Modell: rechtes Bein aus BodyParts3D (CC BY 4.0). Der M. adductor minimus ist im M. adductor magnus enthalten, die Mm. gemelli sind zusammengefasst.</p>
@@ -3324,11 +3369,13 @@ function renderSrc(){
 }
 
 function render(){
+  if(tab!=="wissen"&&window.Wissen) Wissen.stop();
+  document.querySelector(".stats").hidden=tab==="wissen";
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="tab-"+(tab==="ego"||tab==="cards"?"play":tab)));
   renderControls(); renderStats();
-  $("#viewerBox").hidden = tab==="prog"||tab==="src";
+  $("#viewerBox").hidden = tab==="prog"||tab==="src"||tab==="wissen";
   if(!$("#viewerBox").hidden) V.init();
-  ({play:renderPlay,cards:renderCards,atlas:renderAtlas,ego:renderEgo,prog:renderProg,src:renderSrc})[tab]();
+  ({play:renderPlay,cards:renderCards,atlas:renderAtlas,ego:renderEgo,prog:renderProg,src:renderSrc,wissen:()=>window.Wissen&&Wissen.render($("#view"))})[tab]();
 }
 
 $("#h1").innerHTML=`Muskel-Quartett <em>${pickX("obere Extremität","untere Extremität","Rumpf und Rücken","Kopf und Hals")}</em>`;

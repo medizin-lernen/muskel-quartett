@@ -143,7 +143,7 @@ function renderBackup(){
 """ % json.dumps(data_files)
 rep("\nrender();\n</script>", "\n" + PWA + "\nrender();\n</script>")
 rep("  <p><strong>Durchtrittsstellen und Topografie:</strong>",
-    "  <p><strong>Web-App:</strong> Three.js 0.147.0 (MIT-Lizenz) und die Schriften Spectral, IBM Plex Sans und IBM Plex Mono (SIL Open Font License) sind lokal enthalten, damit die App ohne Internet läuft.</p>\n  <p><strong>Durchtrittsstellen und Topografie:</strong>")
+    "  <p><strong>Web-App:</strong> Three.js 0.147.0 (MIT-Lizenz) und die Schriften Barlow Condensed, Spectral, IBM Plex Sans und IBM Plex Mono (SIL Open Font License) sind lokal enthalten, damit die App ohne Internet läuft.</p>\n  <p><strong>Durchtrittsstellen und Topografie:</strong>")
 s = HEAD + s + "</body>\n</html>\n"
 wr(os.path.join(APP, "index.html"), s)
 
